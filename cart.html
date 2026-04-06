@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleShop — Cart</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body class="min-h-screen grid grid-rows-[auto_1fr_auto]
+    bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white
+    transition-colors duration-300">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-30 bg-white dark:bg-gray-900
+      border-b border-gray-200 dark:border-gray-700 shadow-sm">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <a href="index.html" class="font-heading font-bold text-2xl
+            text-primary-600 dark:text-primary-400">StyleShop</a>
+
+          <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="nav-link">Shop</a>
+            <a href="product.html" class="nav-link">Product</a>
+            <a href="cart.html" class="nav-link text-primary-600
+              dark:text-primary-400 font-semibold">Cart</a>
+            <a href="checkout.html" class="nav-link">Checkout</a>
+          </div>
+
+          <div class="hidden md:flex items-center gap-3">
+            <a href="cart.html" class="relative p-2 rounded-lg text-gray-600
+              dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700
+              transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6"
+                fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+              </svg>
+              <span class="absolute -top-1 -right-1 bg-primary-600 text-white
+                text-tiny font-bold w-5 h-5 rounded-full flex items-center
+                justify-center">3</span>
+            </a>
+            <button id="theme-toggle-desktop" class="p-2 rounded-lg
+              text-gray-600 dark:text-gray-300 hover:bg-gray-100
+              dark:hover:bg-gray-700 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5
+                hidden dark:block" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+              </svg>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5
+                block dark:hidden" fill="none" viewBox="0 0 24 24"
+                stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="md:hidden flex items-center gap-2">
+            <a href="cart.html" class="relative p-2 rounded-lg text-gray-600
+              dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6"
+                fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+              </svg>
+              <span class="absolute -top-1 -right-1 bg-primary-600 text-white
+                text-tiny font-bold w-5 h-5 rounded-full flex items-center
+                justify-center">3</span>
+            </a>
+            <button id="mobile-menu-btn" class="p-2 rounded-lg text-gray-600
+              dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6"
+                fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden fixed inset-0 z-50
+        bg-white dark:bg-gray-900 flex flex-col p-6">
+        <div class="flex justify-between items-center mb-8">
+          <span class="font-heading font-bold text-2xl text-primary-600
+            dark:text-primary-400">StyleShop</span>
+          <button id="mobile-menu-close" class="p-2 rounded-lg text-gray-600
+            dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6"
+              fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-2 flex-1">
+          <a href="index.html" class="text-2xl font-semibold text-gray-700
+            dark:text-gray-200 px-4 py-3 rounded-lg hover:bg-gray-100
+            dark:hover:bg-gray-800">Shop</a>
+          <a href="product.html" class="text-2xl font-semibold text-gray-700
+            dark:text-gray-200 px-4 py-3 rounded-lg hover:bg-gray-100
+            dark:hover:bg-gray-800">Product</a>
+          <a href="cart.html" class="text-2xl font-semibold text-primary-600
+            dark:text-primary-400 px-4 py-3 rounded-lg hover:bg-gray-100
+            dark:hover:bg-gray-800">Cart</a>
+          <a href="checkout.html" class="text-2xl font-semibold text-gray-700
+            dark:text-gray-200 px-4 py-3 rounded-lg hover:bg-gray-100
+            dark:hover:bg-gray-800">Checkout</a>
+        </nav>
+        <button id="theme-toggle-mobile" class="flex items-center gap-3
+          px-4 py-3 rounded-lg text-gray-600 dark:text-gray-300
+          hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5
+            hidden dark:block" fill="none" viewBox="0 0 24 24"
+            stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5
+            block dark:hidden" fill="none" viewBox="0 0 24 24"
+            stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+          </svg>
+          <span class="font-medium">Toggle Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+
+      <h1 class="font-heading text-4xl font-bold text-gray-900
+        dark:text-white mb-8">
+        Shopping Cart
+        <span class="text-lg font-normal text-gray-500
+          dark:text-gray-400 ml-2">(3 items)</span>
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Cart Items -->
+        <div class="lg:col-span-2 space-y-4">
+
+          <!-- Item 1 -->
+          <div class="card p-4 flex gap-4">
+            <div class="w-24 h-24 bg-gradient-to-br from-purple-100
+              to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30
+              rounded-xl flex items-center justify-center text-3xl
+              flex-shrink-0">
+              👟
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="font-semibold text-gray-900 dark:text-white
+                  truncate">Premium Sneakers</h3>
+                <button class="text-gray-400 hover:text-red-500
+                  transition-colors ml-2 flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5"
+                    fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                Size: 39 · Colour: Purple
+              </p>
+              <div class="flex items-center justify-between">
+                <!-- Quantity controls -->
+                <div class="flex items-center gap-2 border
+                  border-gray-200 dark:border-gray-600 rounded-lg
+                  overflow-hidden">
+                  <button class="w-8 h-8 flex items-center justify-center
+                    text-gray-600 dark:text-gray-300 hover:bg-gray-100
+                    dark:hover:bg-gray-700 transition-colors font-bold">
+                    −
+                  </button>
+                  <span class="w-8 text-center text-gray-900
+                    dark:text-white font-medium">1</span>
+                  <button class="w-8 h-8 flex items-center justify-center
+                    text-gray-600 dark:text-gray-300 hover:bg-gray-100
+                    dark:hover:bg-gray-700 transition-colors font-bold">
+                    +
+                  </button>
+                </div>
+                <span class="font-bold text-primary-600
+                  dark:text-primary-400 text-lg">$89</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="card p-4 flex gap-4">
+            <div class="w-24 h-24 bg-gradient-to-br from-blue-100
+              to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30
+              rounded-xl flex items-center justify-center text-3xl
+              flex-shrink-0">
+              👜
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="font-semibold text-gray-900 dark:text-white
+                  truncate">Leather Handbag</h3>
+                <button class="text-gray-400 hover:text-red-500
+                  transition-colors ml-2 flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5"
+                    fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                Colour: Brown
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 border
+                  border-gray-200 dark:border-gray-600 rounded-lg
+                  overflow-hidden">
+                  <button class="w-8 h-8 flex items-center justify-center
+                    text-gray-600 dark:text-gray-300 hover:bg-gray-100
+                    dark:hover:bg-gray-700 transition-colors font-bold">
+                    −
+                  </button>
+                  <span class="w-8 text-center text-gray-900
+                    dark:text-white font-medium">1</span>
+                  <button class="w-8 h-8 flex items-center justify-center
+                    text-gray-600 dark:text-gray-300 hover:bg-gray-100
+                    dark:hover:bg-gray-700 transition-colors font-bold">
+                    +
+                  </button>
+                </div>
+                <span class="font-bold text-primary-600
+                  dark:text-primary-400 text-lg">$149</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="card p-4 flex gap-4">
+            <div class="w-24 h-24 bg-gradient-to-br from-orange-100
+              to-amber-100 dark:from-orange-900/30 dark:to-amber-900/30
+              rounded-xl flex items-center justify-center text-3xl
+              flex-shrink-0">
+              ⌚
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start mb-1">
+                <h3 class="font-semibold text-gray-900 dark:text-white
+                  truncate">Smart Watch</h3>
+                <button class="text-gray-400 hover:text-red-500
+                  transition-colors ml-2 flex-shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5"
+                    fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M6 18 18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                Colour: Black
+              </p>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 border
+                  border-gray-200 dark:border-gray-600 rounded-lg
+                  overflow-hidden">
+                  <button class="w-8 h-8 flex items-center justify-center
+                    text-gray-600 dark:text-gray-300 hover:bg-gray-100
+                    dark:hover:bg-gray-700 transition-colors font-bold">
+                    −
+                  </button>
+                  <span class="w-8 text-center text-gray-900
+                    dark:text-white font-medium">1</span>
+                  <button class="w-8 h-8 flex items-center justify-center
+                    text-gray-600 dark:text-gray-300 hover:bg-gray-100
+                    dark:hover:bg-gray-700 transition-colors font-bold">
+                    +
+                  </button>
+                </div>
+                <span class="font-bold text-primary-600
+                  dark:text-primary-400 text-lg">$299</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-1">
+          <div class="card p-6 sticky top-24">
+            <h2 class="font-heading text-2xl font-bold text-gray-900
+              dark:text-white mb-6">Order Summary</h2>
+
+            <div class="space-y-3 mb-6">
+              <div class="flex justify-between text-gray-600
+                dark:text-gray-400">
+                <span>Premium Sneakers × 1</span>
+                <span>$89</span>
+              </div>
+              <div class="flex justify-between text-gray-600
+                dark:text-gray-400">
+                <span>Leather Handbag × 1</span>
+                <span>$149</span>
+              </div>
+              <div class="flex justify-between text-gray-600
+                dark:text-gray-400">
+                <span>Smart Watch × 1</span>
+                <span>$299</span>
+              </div>
+              <div class="border-t border-gray-200 dark:border-gray-700
+                pt-3">
+                <div class="flex justify-between text-gray-600
+                  dark:text-gray-400">
+                  <span>Subtotal</span>
+                  <span>$537</span>
+                </div>
+              </div>
+              <div class="flex justify-between text-green-600
+                dark:text-green-400">
+                <span>Discount</span>
+                <span>−$37</span>
+              </div>
+              <div class="flex justify-between text-gray-600
+                dark:text-gray-400">
+                <span>Shipping</span>
+                <span class="text-green-600 dark:text-green-400">Free</span>
+              </div>
+              <div class="border-t border-gray-200 dark:border-gray-700
+                pt-3">
+                <div class="flex justify-between text-xl font-bold
+                  text-gray-900 dark:text-white">
+                  <span>Total</span>
+                  <span class="text-primary-600 dark:text-primary-400">
+                    $500
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Promo code -->
+            <div class="flex gap-2 mb-6">
+              <input type="text" placeholder="Promo code"
+                class="form-input py-2 text-sm" />
+              <button class="btn-secondary px-4 py-2 text-sm
+                whitespace-nowrap">
+                Apply
+              </button>
+            </div>
+
+            <a href="checkout.html">
+              <button class="btn-primary w-full text-lg py-4">
+                Checkout →
+              </button>
+            </a>
+
+            <a href="index.html">
+              <button class="btn-ghost w-full mt-3 py-3 text-sm">
+                ← Continue Shopping
+              </button>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 dark:bg-gray-950 text-gray-400 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+          <div>
+            <h3 class="font-heading text-white font-bold text-xl mb-3">
+              StyleShop</h3>
+            <p class="text-sm">Premium fashion for every style.</p>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">Quick Links</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="index.html"
+                class="hover:text-white transition-colors">Shop</a></li>
+              <li><a href="cart.html"
+                class="hover:text-white transition-colors">Cart</a></li>
+              <li><a href="checkout.html"
+                class="hover:text-white transition-colors">Checkout</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-white font-semibold mb-3">Follow Us</h4>
+            <div class="flex gap-4 text-xl">
+              <a href="#" class="hover:text-white transition-colors">🐦</a>
+              <a href="#" class="hover:text-white transition-colors">📘</a>
+              <a href="#" class="hover:text-white transition-colors">📸</a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 pt-6 text-center text-sm">
+          © 2025 StyleShop. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function toggleTheme() {
+        document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme",
+          document.documentElement.classList.contains("dark")
+            ? "dark" : "light");
+      }
+      document.getElementById("theme-toggle-desktop")
+        .addEventListener("click", toggleTheme);
+      document.getElementById("theme-toggle-mobile")
+        .addEventListener("click", toggleTheme);
+      document.getElementById("mobile-menu-btn")
+        .addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.remove("hidden");
+        });
+      document.getElementById("mobile-menu-close")
+        .addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      if (localStorage.theme === "dark" ||
+        (!localStorage.theme &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+
+  </body>
+</html>

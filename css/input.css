@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap");
+
+/* Ручной dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Кастомные цвета */
+  --color-primary-50:  #fdf4ff;
+  --color-primary-100: #fae8ff;
+  --color-primary-200: #f5d0fe;
+  --color-primary-300: #f0abfc;
+  --color-primary-400: #e879f9;
+  --color-primary-500: #d946ef;
+  --color-primary-600: #c026d3;
+  --color-primary-700: #a21caf;
+  --color-primary-800: #86198f;
+  --color-primary-900: #701a75;
+
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+
+  /* Шрифты */
+  --font-sans:    "Inter", system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+
+  /* Кастомные размеры */
+  --text-display: 3.5rem;
+  --text-tiny:    0.65rem;
+
+  /* Кастомные отступы */
+  --spacing-section: 5rem;
+}
+
+/* Reusable компоненты */
+.btn-primary {
+  @apply bg-primary-600 hover:bg-primary-700 active:bg-primary-800
+    text-white font-semibold px-6 py-3 rounded-lg
+    transition-colors duration-200 cursor-pointer;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-gray-50 dark:bg-gray-800 dark:hover:bg-gray-700
+    text-gray-700 dark:text-gray-200
+    border border-gray-300 dark:border-gray-600
+    font-semibold px-6 py-3 rounded-lg
+    transition-colors duration-200 cursor-pointer;
+}
+
+.btn-ghost {
+  @apply text-primary-600 dark:text-primary-400
+    hover:bg-primary-50 dark:hover:bg-primary-900/20
+    font-medium px-4 py-2 rounded-lg
+    transition-colors duration-200 cursor-pointer;
+}
+
+.card {
+  @apply bg-white dark:bg-gray-800
+    border border-gray-200 dark:border-gray-700
+    rounded-xl shadow-sm hover:shadow-md
+    transition-shadow duration-200;
+}
+
+.form-input {
+  @apply w-full border border-gray-300 dark:border-gray-600
+    rounded-lg px-4 py-3
+    text-gray-700 dark:text-gray-200
+    bg-white dark:bg-gray-700
+    placeholder-gray-400 dark:placeholder-gray-500
+    focus:outline-none focus:ring-2 focus:ring-primary-500
+    focus:border-transparent transition-all;
+}
+
+.form-label {
+  @apply block text-sm font-medium
+    text-gray-700 dark:text-gray-300 mb-1;
+}
+
+.nav-link {
+  @apply text-gray-600 dark:text-gray-300
+    hover:text-primary-600 dark:hover:text-primary-400
+    transition-colors duration-200 font-medium;
+}
+
+.section-title {
+  @apply font-heading text-3xl font-bold
+    text-gray-900 dark:text-white mb-8;
+}
